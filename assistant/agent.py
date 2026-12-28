@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures import TimeoutError as FuturesTimeout
@@ -172,6 +173,21 @@ def _run_with_deadline(fn: Callable[[], Any], seconds: float) -> Any:
         pool.shutdown(wait=False)
 
 
+_RETRY_PREAMBLE = re.compile(
+    r"^\s*(?:you(?:'|’)re (?:absolutely )?right|i apologi[sz]e|apologies|sorry|my apologies)[^.!?\n]*[.!?]\s*",
+    re.IGNORECASE,
+)
+
+
+def _strip_retry_preamble(text: str) -> str:
+    """Drop a leading apology sentence the model sometimes adds after the verifier's retry prompt.
+
+    Only an opening sentence that is purely an apology/acknowledgement is removed; the rest is kept.
+    """
+    stripped = _RETRY_PREAMBLE.sub("", text, count=1)
+    return stripped if stripped.strip() else text
+
+
 def _extract_usage(agent_result: Any, hooks: GuardrailHooks, started_at: float, regenerated: bool) -> dict[str, Any]:
     input_tokens = 0
     output_tokens = 0
@@ -288,13 +304,15 @@ def answer_question(
                         f"Verification failed: {verification.reason}. "
                         f"Chunks read in this request: {seen_list}. "
                         "Rewrite the answer citing ONLY chunk_ids you read in this request "
-                        "with [doc-id#section], or respond starting with `UNKNOWN:` if unsupported."
+                        "with [doc-id#section], or respond starting with `UNKNOWN:` if unsupported. "
+                        "Your reply is shown to the user as-is: give only the final answer, with no "
+                        "apology and no mention of this check or of a previous answer."
                     )
                     last_result = _run_with_deadline(
                         lambda: agent(retry_prompt),
                         cfg.max_request_seconds - (clock() - started_at),
                     )
-                    answer_text = str(last_result).strip()
+                    answer_text = _strip_retry_preamble(str(last_result).strip())
                     verification = verify_answer(answer_text, registry.chunk_ids)
 
     except Exception as exc:

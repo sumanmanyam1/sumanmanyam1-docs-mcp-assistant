@@ -472,3 +472,23 @@ def test_run_with_deadline_cuts_off_slow_call() -> None:
     assert _run_with_deadline(lambda: "ok", 1.0) == "ok"
     with pytest.raises(TimeoutError):
         _run_with_deadline(lambda: _t.sleep(1.0), 0.05)
+
+
+def test_retry_preamble_apology_is_stripped_but_real_content_kept() -> None:
+    """After the verifier retry the model may open with an apology; the user should not see it."""
+    from assistant.agent import _strip_retry_preamble
+
+    seen_live = (
+        "You're right, I apologize for the error. Based on the documentation I actually read:\n\n"
+        "1. Inspect the webhook dead-letter queue [vendor-webhook-faq#troubleshooting-notes]"
+    )
+    out = _strip_retry_preamble(seen_live)
+    assert out.startswith("Based on the documentation I actually read:")
+    assert "[vendor-webhook-faq#troubleshooting-notes]" in out
+    assert _strip_retry_preamble("I apologize. UNKNOWN: not in the docs.") == "UNKNOWN: not in the docs."
+    # Normal answers and UNKNOWN replies are untouched.
+    normal = "Rotate keys at 75 days [api-key-rotation#overview]."
+    assert _strip_retry_preamble(normal) == normal
+    assert _strip_retry_preamble("UNKNOWN: no info.") == "UNKNOWN: no info."
+    # A reply that is only an apology is kept rather than emptied.
+    assert _strip_retry_preamble("Sorry about that.") == "Sorry about that."
