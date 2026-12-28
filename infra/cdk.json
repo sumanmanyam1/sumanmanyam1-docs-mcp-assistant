@@ -1,0 +1,8 @@
+{
+  "app": "python3 app.py",
+  "context": {
+    "prefix": "suman",
+    "region": "ap-south-1",
+    "model_id": "in.anthropic.claude-haiku-4-5-20251001-v1:0"
+  }
+}

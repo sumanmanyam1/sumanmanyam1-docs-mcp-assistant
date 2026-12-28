@@ -1,0 +1,15 @@
+.venv/
+.git/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+tests/
+eval/
+evidence/
+docs/
+P05-docs-mcp-service/
+templates/
+.compass/
+infra/

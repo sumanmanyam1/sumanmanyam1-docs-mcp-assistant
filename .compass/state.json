@@ -1,0 +1,27 @@
+{
+  "current_phase": "build",
+  "phases": {
+    "define": {
+      "status": "skipped",
+      "note": "requirements.md and design.md used as source"
+    },
+    "decide": {
+      "status": "complete",
+      "completed_at": "2026-12-17T12:40:17.767123"
+    },
+    "build": {
+      "status": "complete",
+      "completed_at": "2026-12-18T10:15:00",
+      "tasks_generated": true,
+      "task_count": 16
+    }
+  },
+  "decisions_completed": [
+    "ADR-001 auth-between-runtimes",
+    "ADR-002 verifier-design",
+    "ADR-003 mcp-session-management",
+    "ADR-004 chunking-rule",
+    "ADR-005 model-and-region"
+  ],
+  "decisions_pending": []
+}

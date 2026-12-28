@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+dist/
+build/
+
+# Local-only files
+docs/code-walkthrough.html
+aws-well-architected.html
+well-architected-detailed.html
+well-architected-review.html
+P05-docs-mcp-service/P05-scoring.md
+kiro-cli --resume-id sess_bbfaace4-12cd-460c-9173-bd1bf0a5a514
+
+# CDK (infra)
+infra/.venv/
+infra/cdk.out/
+
+# Compass state with AWS account details (repo is public)
+.compass/context.json
+
+# Runtime logs and caches
+*.log
+.kiro/

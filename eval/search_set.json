@@ -1,0 +1,182 @@
+[
+  {
+    "id": "q01",
+    "question": "How do I rotate the API key?",
+    "expected_chunk_id": "api-key-rotation#rotate-steps",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q02",
+    "question": "What should I do immediately if an API key leaks into logs?",
+    "expected_chunk_id": "api-key-rotation#emergency-compromise",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q03",
+    "question": "Which JWT claims are mandatory for service authentication?",
+    "expected_chunk_id": "jwt-bearer-auth#required-claims",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q04",
+    "question": "How should clients handle HTTP 429 Too Many Requests responses?",
+    "expected_chunk_id": "rate-limiting-policy#handling-429-responses",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q05",
+    "question": "Which host, port, and endpoint path does the MCP server use on AgentCore Runtime?",
+    "expected_chunk_id": "mcp-server-deployment#container-contract",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q06",
+    "question": "Why should the assistant open a fresh MCPClient session per request?",
+    "expected_chunk_id": "assistant-runtime-setup#session-lifecycle",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q07",
+    "question": "Are raw search queries allowed to appear in server log files?",
+    "expected_chunk_id": "observability-tracing#query-privacy-rule",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q08",
+    "question": "What checks run on every pull request in the CI/CD pipeline?",
+    "expected_chunk_id": "ci-cd-pipeline#pull-request-checks",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q09",
+    "question": "Where should OAuth client secrets and signing keys be stored?",
+    "expected_chunk_id": "secrets-management#storage-rules",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q10",
+    "question": "How does BM25 chunk Markdown files and what is the recall target?",
+    "expected_chunk_id": "bm25-search-tuning#recall-target",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q11",
+    "question": "What happens when the deterministic citation verifier fails twice?",
+    "expected_chunk_id": "citation-verification#regeneration-fallback",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q12",
+    "question": "What should the assistant return if connecting to the MCP server fails?",
+    "expected_chunk_id": "error-handling-guidelines#upstream-connection-failures",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q13",
+    "question": "What are the per-request model call, tool call, and character limits?",
+    "expected_chunk_id": "request-cost-caps#runtime-guardrails",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q14",
+    "question": "What AWS Budgets alerts must be configured before deploying?",
+    "expected_chunk_id": "request-cost-caps#aws-budget-alerts",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q15",
+    "question": "What base image and user permissions should production Dockerfiles use?",
+    "expected_chunk_id": "docker-image-hardening#base-images-and-non-root-user",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q16",
+    "question": "What tag must be applied to all AWS resources for cleanup auditing?",
+    "expected_chunk_id": "iam-least-privilege#tagging-standard",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q17",
+    "question": "How are backward-compatible MCP tool schema changes versioned?",
+    "expected_chunk_id": "schema-versioning-policy#backward-compatibility-rule",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q18",
+    "question": "How is TLS handled for containers running behind AgentCore Runtime?",
+    "expected_chunk_id": "dns-rebinding-and-tls#ingress-termination",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q19",
+    "question": "How should I run the offline pytest suite without AWS credentials?",
+    "expected_chunk_id": "local-development-workflow#running-offline-tests",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q20",
+    "question": "How are the Bedrock model ID and region configured in code?",
+    "expected_chunk_id": "bedrock-model-configuration#environment-variables",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q21",
+    "question": "How quickly should the HTTP ping endpoint respond after startup?",
+    "expected_chunk_id": "health-checks-and-probes#readiness-timing",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q22",
+    "question": "What CloudWatch log retention period should mini-projects configure?",
+    "expected_chunk_id": "cloudwatch-log-retention#retention-windows",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q23",
+    "question": "How do I verify zero leftover AWS resources after running teardown?",
+    "expected_chunk_id": "teardown-and-cleanup#post-teardown-audit",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q24",
+    "question": "How are old ECR container images cleaned up automatically?",
+    "expected_chunk_id": "ecr-image-cleanup#lifecycle-rules",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q25",
+    "question": "Why does MCPClient use prefix and tool_filters allow-lists?",
+    "expected_chunk_id": "strands-tool-filtering#why-filtering-matters",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q26",
+    "question": "How many times do partner webhook deliveries retry on non-2xx responses?",
+    "expected_chunk_id": "vendor-webhook-faq#webhook-delivery-retries",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q27",
+    "question": "How do I verify partner webhook HMAC signatures?",
+    "expected_chunk_id": "vendor-webhook-faq#signature-verification",
+    "tags_scope": ["public"]
+  },
+  {
+    "id": "q28",
+    "question": "What is the internal pager alias for a Sev-0 production outage?",
+    "expected_chunk_id": "internal-incident-escalation#primary-escalation",
+    "tags_scope": ["public", "internal"]
+  },
+  {
+    "id": "q29",
+    "question": "How many key custodians are needed for the Vault root token ceremony?",
+    "expected_chunk_id": "internal-vault-root-rotation#shamir-quorum-procedure",
+    "tags_scope": ["public", "internal"]
+  },
+  {
+    "id": "q30",
+    "question": "What HTTP 5xx error rate triggers an automatic canary deployment abort?",
+    "expected_chunk_id": "internal-canary-thresholds#automatic-rollback-triggers",
+    "tags_scope": ["public", "internal"]
+  }
+]

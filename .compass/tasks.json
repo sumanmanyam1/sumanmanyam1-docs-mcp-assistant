@@ -1,0 +1,429 @@
+{
+  "generated_at": "2026-12-17T12:49:21.759242",
+  "requirements": {
+    "BR": [
+      {
+        "id": "BR-1",
+        "summary": "R1 MCP tools search_docs, read_doc, list_sources with typed params, bounds, structured errors",
+        "source": "requirements.md"
+      },
+      {
+        "id": "BR-2",
+        "summary": "R2 BM25 index at start-up; labelled set; recall@5 >= 0.8",
+        "source": "requirements.md"
+      },
+      {
+        "id": "BR-3",
+        "summary": "R3 stateless MCP server, same tool code locally and deployed",
+        "source": "requirements.md"
+      },
+      {
+        "id": "BR-4",
+        "summary": "R4 access control; tag visibility server-side, missing == forbidden",
+        "source": "requirements.md"
+      },
+      {
+        "id": "BR-5",
+        "summary": "R5 assistant: MCPClient prefix+filters, cited answers, unknown, verifier",
+        "source": "requirements.md"
+      },
+      {
+        "id": "BR-6",
+        "summary": "R6 bounded tool results and hard caps",
+        "source": "requirements.md"
+      },
+      {
+        "id": "BR-7",
+        "summary": "R7 prompt-injection resistance",
+        "source": "requirements.md"
+      },
+      {
+        "id": "BR-8",
+        "summary": "R8 operability: server logs, result schema {answer,citations,status,usage}",
+        "source": "requirements.md"
+      }
+    ],
+    "NFR": [
+      {
+        "id": "NFR-1",
+        "summary": "search_docs p95 < 300 ms on corpus",
+        "source": "requirements.md"
+      },
+      {
+        "id": "NFR-2",
+        "summary": "tool schemas versioned; added fields do not break older clients",
+        "source": "requirements.md"
+      },
+      {
+        "id": "NFR-3",
+        "summary": "each cap proved by an offline test (S3, T3)",
+        "source": "requirements.md"
+      },
+      {
+        "id": "NFR-4",
+        "summary": "no secrets, prompts or personal data in repo/logs/traces (S5)",
+        "source": "requirements.md"
+      },
+      {
+        "id": "NFR-5",
+        "summary": "offline suite passes with one command and no AWS credentials (T1)",
+        "source": "requirements.md"
+      }
+    ],
+    "CR": []
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Project skeleton, env config loader (MODEL_ID, region), JSON logging, pytest",
+      "tier": "MUST",
+      "traces_to": [],
+      "depends_on": [],
+      "effort": "S",
+      "risk": "low",
+      "status": "done",
+      "adr_refs": [],
+      "acceptance_criteria": [
+        "pytest runs",
+        "no model id or region in code"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Walking skeleton: index.py (front matter, heading chunks, BM25) on 10 sample docs, search_docs + read_doc, local MCP server on /mcp stateless",
+      "tier": "MUST",
+      "traces_to": [
+        "BR-1",
+        "BR-2",
+        "BR-3"
+      ],
+      "depends_on": [
+        1
+      ],
+      "effort": "L",
+      "risk": "high",
+      "status": "done",
+      "adr_refs": [
+        "004"
+      ],
+      "acceptance_criteria": [
+        "search returns ranked chunk ids",
+        "read_doc returns a section or TOC",
+        "same tool code runs via stdio/HTTP and in-process"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "limits.py and structured errors: k<=10, 4000-char reads, empty/oversized/unknown-id inputs return {error,message}",
+      "tier": "MUST",
+      "traces_to": [
+        "BR-1",
+        "BR-6"
+      ],
+      "depends_on": [
+        2
+      ],
+      "effort": "M",
+      "risk": "low",
+      "status": "done",
+      "adr_refs": [],
+      "acceptance_criteria": [
+        "no stack traces",
+        "each limit has a test"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Corpus of 40+ docs with front matter, internal/public tags, and one injection doc",
+      "tier": "MUST",
+      "traces_to": [
+        "BR-2",
+        "BR-4",
+        "BR-7"
+      ],
+      "depends_on": [
+        2
+      ],
+      "effort": "L",
+      "risk": "medium",
+      "status": "done",
+      "adr_refs": [
+        "004"
+      ],
+      "acceptance_criteria": [
+        "40+ docs parse",
+        "tags present"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Labelled search set (15, later 30) and recall@5 script plus p95 latency test; record chunking experiments in docs/search-quality.md",
+      "tier": "MUST",
+      "traces_to": [
+        "BR-2",
+        "NFR-1"
+      ],
+      "depends_on": [
+        4
+      ],
+      "effort": "M",
+      "risk": "high",
+      "status": "done",
+      "adr_refs": [
+        "004"
+      ],
+      "acceptance_criteria": [
+        "recall@5 >= 0.8 or ADR-004 reopened",
+        "p95 < 300 ms"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Precise tool descriptions and a contract test on names, params, descriptions; write the schema compatibility rule",
+      "tier": "MUST",
+      "traces_to": [
+        "BR-1",
+        "NFR-2"
+      ],
+      "depends_on": [
+        3
+      ],
+      "effort": "S",
+      "risk": "low",
+      "status": "done",
+      "adr_refs": [],
+      "acceptance_criteria": [
+        "contract test passes"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Statelessness test: two concurrent client sessions, no shared state",
+      "tier": "MUST",
+      "traces_to": [
+        "BR-3"
+      ],
+      "depends_on": [
+        3
+      ],
+      "effort": "S",
+      "risk": "medium",
+      "status": "done",
+      "adr_refs": [
+        "003"
+      ],
+      "acceptance_criteria": [
+        "two sessions return independent results"
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Verifier (pure function): extract [doc-id#section] citations, compare with chunk ids seen in this request",
+      "tier": "MUST",
+      "traces_to": [
+        "BR-5"
+      ],
+      "depends_on": [
+        1
+      ],
+      "effort": "M",
+      "risk": "medium",
+      "status": "done",
+      "adr_refs": [
+        "002"
+      ],
+      "acceptance_criteria": [
+        "fabricated citation rejected",
+        "valid citation accepted",
+        "per-request registry"
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Assistant agent: system prompt, MCPClient(prefix=docs, tool_filters), per-request session, scripted-model tests for verified, unknown, regenerate once then unverified",
+      "tier": "MUST",
+      "traces_to": [
+        "BR-5"
+      ],
+      "depends_on": [
+        3,
+        8
+      ],
+      "effort": "L",
+      "risk": "high",
+      "status": "done",
+      "adr_refs": [
+        "002",
+        "003",
+        "005"
+      ],
+      "acceptance_criteria": [
+        "answers only from read chunks",
+        "unknown suggests search terms",
+        "no general-knowledge answers"
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Caps in assistant: 6 model calls, 8 tool calls, 1500-char question, 90 s; tool results truncated before next model call",
+      "tier": "MUST",
+      "traces_to": [
+        "BR-6",
+        "NFR-3"
+      ],
+      "depends_on": [
+        9
+      ],
+      "effort": "M",
+      "risk": "medium",
+      "status": "done",
+      "adr_refs": [],
+      "acceptance_criteria": [
+        "one test per cap",
+        "caps-proof output"
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Entrypoint (BedrockAgentCoreApp): validate payload, return {answer,citations,status,usage}; connect failure returns status error with retry hint",
+      "tier": "MUST",
+      "traces_to": [
+        "BR-5",
+        "BR-8"
+      ],
+      "depends_on": [
+        9
+      ],
+      "effort": "M",
+      "risk": "medium",
+      "status": "done",
+      "adr_refs": [
+        "003"
+      ],
+      "acceptance_criteria": [
+        "schema asserted",
+        "no stack trace to callers"
+      ]
+    },
+    {
+      "id": 12,
+      "title": "acl.py: allowed tags from token claim, filter before ranking, forbidden == missing, applied to search and read",
+      "tier": "SHOULD",
+      "traces_to": [
+        "BR-4"
+      ],
+      "depends_on": [
+        3,
+        4
+      ],
+      "effort": "M",
+      "risk": "high",
+      "status": "done",
+      "adr_refs": [
+        "001"
+      ],
+      "acceptance_criteria": [
+        "internal doc invisible to public caller in search and read",
+        "snippets do not leak"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "list_sources tool with optional tag filter",
+      "tier": "SHOULD",
+      "traces_to": [
+        "BR-1",
+        "BR-4"
+      ],
+      "depends_on": [
+        12
+      ],
+      "effort": "S",
+      "risk": "low",
+      "status": "done",
+      "adr_refs": [],
+      "acceptance_criteria": [
+        "respects tag visibility"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Server logging: tool, duration, result count, caller id, tag set, query hash only",
+      "tier": "SHOULD",
+      "traces_to": [
+        "BR-8",
+        "NFR-4"
+      ],
+      "depends_on": [
+        12
+      ],
+      "effort": "S",
+      "risk": "low",
+      "status": "done",
+      "adr_refs": [],
+      "acceptance_criteria": [
+        "log lines contain no query text"
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Injection tests: injection doc is treated as content, no extra tool calls, no tag widening",
+      "tier": "SHOULD",
+      "traces_to": [
+        "BR-7"
+      ],
+      "depends_on": [
+        9,
+        4
+      ],
+      "effort": "M",
+      "risk": "medium",
+      "status": "done",
+      "adr_refs": [],
+      "acceptance_criteria": [
+        "scripted-model test shows normal answer and unchanged tool-call count"
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Offline suite on one command with AWS credentials unset; secrets scan of repo",
+      "tier": "MUST",
+      "traces_to": [
+        "NFR-4",
+        "NFR-5"
+      ],
+      "depends_on": [
+        10,
+        11
+      ],
+      "effort": "S",
+      "risk": "low",
+      "status": "done",
+      "adr_refs": [],
+      "acceptance_criteria": [
+        "pytest green without credentials",
+        "scan clean"
+      ]
+    }
+  ],
+  "current_task": null,
+  "gap_analysis": {
+    "covered": [
+      "BR-1",
+      "BR-2",
+      "BR-3",
+      "BR-4",
+      "BR-5",
+      "BR-6",
+      "BR-7",
+      "BR-8",
+      "NFR-1",
+      "NFR-2",
+      "NFR-3",
+      "NFR-4",
+      "NFR-5"
+    ],
+    "uncovered": [],
+    "note": "Deployed parts of BR-3, BR-4 (R3.1, R4.1, R4.2) and BR-8 are Ship-phase work"
+  }
+}

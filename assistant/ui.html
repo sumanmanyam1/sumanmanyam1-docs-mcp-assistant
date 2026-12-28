@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P05 Documentation Assistant</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.15);
+      --red: #f87171;
+      --red-soft: rgba(248, 113, 113, 0.15);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 1.4rem; }
+    .sub { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .dot.ok { background: var(--green); }
+    .dot.err { background: var(--red); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    textarea, input[type="password"] {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font: inherit;
+    }
+    textarea { resize: vertical; min-height: 92px; }
+    textarea:focus, input:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    .btn {
+      background: var(--accent);
+      color: #0b1220;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .status-verified { background: var(--green-soft); color: var(--green); }
+    .status-unknown { background: var(--amber-soft); color: var(--amber); }
+    .status-unverified, .status-error { background: var(--red-soft); color: var(--red); }
+    .answer {
+      white-space: pre-wrap;
+      margin: 12px 0;
+      font-size: 0.96rem;
+    }
+    .cite {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      margin: 2px 6px 2px 0;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .metric-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    details { margin-top: 12px; }
+    summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>P05 Documentation Assistant</h1>
+        <p class="sub">Answers internal docs questions over MCP with deterministic citation verification.</p>
+      </div>
+      <div class="pill" id="healthPill">
+        <span class="dot" id="healthDot"></span>
+        <span id="healthText">Checking /ping...</span>
+      </div>
+    </header>
+
+    <div class="card">
+      <form id="askForm">
+        <label for="question">Ask a documentation question (max 1,500 chars)</label>
+        <textarea id="question" maxlength="1500" placeholder="e.g. How do I rotate the API key?" required></textarea>
+
+        <div class="chips" aria-label="Example questions">
+          <button class="chip" type="button" data-q="How do I rotate the API key?">Rotate API key</button>
+          <button class="chip" type="button" data-q="How do I tune the quantum flux capacitor?">Unknown topic</button>
+          <button class="chip" type="button" data-q="What is the internal Sev-0 pager alias?">Internal-only topic</button>
+          <button class="chip" type="button" data-q="What should I check when vendor webhook deliveries keep failing?">Webhook troubleshooting</button>
+        </div>
+
+        <details>
+          <summary>Optional Bearer Token (sent only in Authorization header)</summary>
+          <div style="margin-top:8px;">
+            <input id="token" type="password" placeholder="Optional JWT bearer token for MCP visibility scope" autocomplete="off" />
+          </div>
+        </details>
+
+        <div class="row">
+          <span class="muted" id="charCount">0 / 1500 characters</span>
+          <button class="btn" id="submitBtn" type="submit">Ask Assistant</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card" id="resultCard" style="display:none;">
+      <div class="row" style="margin-top:0;">
+        <span class="badge" id="statusBadge">status</span>
+        <span class="muted" id="latencyText"></span>
+      </div>
+      <div class="answer" id="answerText"></div>
+      <div id="citationsWrap"></div>
+      <div class="metrics" id="metricsGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const qInput = document.getElementById('question');
+    const charCount = document.getElementById('charCount');
+    const tokenInput = document.getElementById('token');
+    const form = document.getElementById('askForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const resultCard = document.getElementById('resultCard');
+    const statusBadge = document.getElementById('statusBadge');
+    const latencyText = document.getElementById('latencyText');
+    const answerText = document.getElementById('answerText');
+    const citationsWrap = document.getElementById('citationsWrap');
+    const metricsGrid = document.getElementById('metricsGrid');
+
+    function updateCount() {
+      charCount.textContent = `${qInput.value.length} / 1500 characters`;
+    }
+    qInput.addEventListener('input', updateCount);
+
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        qInput.value = btn.dataset.q;
+        updateCount();
+        qInput.focus();
+      });
+    });
+
+    async function checkPing() {
+      const dot = document.getElementById('healthDot');
+      const txt = document.getElementById('healthText');
+      try {
+        const res = await fetch('/ping');
+        if (res.ok) {
+          dot.className = 'dot ok';
+          txt.textContent = 'Runtime healthy';
+        } else {
+          dot.className = 'dot err';
+          txt.textContent = `Ping HTTP ${res.status}`;
+        }
+      } catch {
+        dot.className = 'dot err';
+        txt.textContent = 'Offline';
+      }
+    }
+    checkPing();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const question = qInput.value.trim();
+      if (!question) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Thinking...';
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        const tok = tokenInput.value.trim();
+        if (tok) headers['Authorization'] = `Bearer ${tok}`;
+
+        const res = await fetch('/invocations', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({ question }),
+        });
+        const data = await res.json();
+        renderResult(data);
+      } catch {
+        renderResult({
+          status: 'error',
+          answer: 'Could not reach /invocations. Confirm the assistant runtime is running.',
+          citations: [],
+          usage: {},
+        });
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Ask Assistant';
+      }
+    });
+
+    function renderResult(data) {
+      resultCard.style.display = 'block';
+      const status = String(data.status || 'error').toLowerCase();
+      statusBadge.textContent = status;
+      statusBadge.className = `badge status-${status}`;
+
+      const usage = data.usage || {};
+      latencyText.textContent = usage.duration_ms != null ? `${usage.duration_ms} ms` : '';
+      answerText.textContent = data.answer || '';
+
+      const cites = Array.isArray(data.citations) ? data.citations : [];
+      citationsWrap.innerHTML = '';
+      if (cites.length) {
+        const label = document.createElement('div');
+        label.className = 'muted';
+        label.style.marginBottom = '6px';
+        label.textContent = 'Verified Citations:';
+        citationsWrap.appendChild(label);
+        cites.forEach(c => {
+          const span = document.createElement('span');
+          span.className = 'cite';
+          span.textContent = `[${c}]`;
+          citationsWrap.appendChild(span);
+        });
+      }
+
+      const items = [
+        ['Model Calls', `${usage.model_calls ?? 0} / 6`],
+        ['Tool Calls', `${usage.tool_calls ?? 0} / 8`],
+        ['Tokens', String(usage.total_tokens ?? 0)],
+        ['Regenerated', usage.regenerated ? 'Yes' : 'No'],
+        ['Cap Hit', usage.cap_hit || 'None'],
+      ];
+      metricsGrid.innerHTML = items.map(([k, v]) => `
+        <div>
+          <div class="muted">${k}</div>
+          <div class="metric-val">${v}</div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

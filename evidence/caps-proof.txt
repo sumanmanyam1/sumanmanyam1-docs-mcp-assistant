@@ -1,0 +1,11 @@
+# Hard Caps Proof (R6.2 / S3 / T3)
+
+model_calls <= 6: tests/test_assistant.py::test_assistant_enforces_all_r6_caps_and_connection_error (mc_cap)
+tool_calls <= 8: tests/test_assistant.py::test_assistant_enforces_all_r6_caps_and_connection_error (tc_cap)
+search_results (k <= 10): tests/test_index_and_limits.py::test_structured_errors_for_invalid_oversized_and_unknown_inputs (bad_k)
+read_chars <= 4000 (server): tests/test_index_and_limits.py::test_read_doc_returns_toc_section_and_shorthand_and_bounds_length (long_sec)
+read_chars truncation before next model call (assistant): tests/test_assistant.py::test_assistant_enforces_all_r6_caps_and_connection_error (trunc_res)
+question_chars <= 1500 (server): tests/test_index_and_limits.py::test_structured_errors_for_invalid_oversized_and_unknown_inputs (big_q)
+question_chars <= 1500 (assistant): tests/test_assistant.py::test_assistant_enforces_all_r6_caps_and_connection_error (q_cap)
+request_seconds <= 90: tests/test_assistant.py::test_assistant_enforces_all_r6_caps_and_connection_error (to_res)
+config ceiling clamp: tests/test_config_and_logging.py::test_assistant_and_server_config_enforce_cap_ceilings
